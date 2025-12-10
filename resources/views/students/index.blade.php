@@ -1,36 +1,35 @@
 @extends('template')
+
 @section('content')
-
-<h1>All Students</h1>
-
-@foreach ($students as $student)
-    {{  $student -> fname }} 
+    <h1>All Students</h1>
     <br>
-    <a href="{{ route('students.edit', $student -> id ) }}" class="card-link">Edit</a>
+    <div>
+        <a class="btn btn-success" href="{{ route('students.create') }}">Add Student</a>
+    </div>
     <br>
-    <!-- <a href="{{ route('students.destroy', $student -> id )}}" method="Delete" class="card-link">Delete</a> -->
-    <!-- <br> -->
-
-<!-- The mistake I was trying to delete with using the form tags for one. Also didn't need to have all the inputs just having the input button alone was enough. In order to delete, you need a submit button otherwise I was just displaying the information I believe.  -->
-    <form action="{{ route('students.destroy', $student -> id )}}" method="POST">
-    @csrf
-<!-- The method above will only take GET/POST if I want to do anything extra the method below is how I would implement it, method('PUT') or method('Delete'php) -->
-    @method('DELETE')
-    <input type="submit" value="Delete Student">
-    <br>
-
-</form>
-@endforeach
-
-
+    <div class="container">
+        <div class="row">
+            @foreach ($students as $student)
+                <div class="col-sm-3 mb-4">
+                    <div class="card" style="width: 18rem;">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ $student->fname }} {{ $student->lname }}</h5>
+                            <a href="mailto:{{ $student->email }}" class="btn btn-link">{{ $student->email }}</a>
+                        </div>
+                        <div class="card-footer d-flex justify-content-start gap-2">
+                            <a href="{{ route('students.edit', $student->id) }}" class="btn btn-sm btn-warning">Edit</a>
+                        </div>
+                        <div class="card-footer">
+                            <form action="{{ route('students.destroy', $student) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <input type="submit" class="btn btn-sm btn-danger" value="Delete">
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        
+    </div>
 @endsection
-
-
-
-
-<!-- 
-<h2>All Students</h2>
-
-@foreach ($students as $student)
-    {{  $student -> fname }} <br>
-@endforeach -->

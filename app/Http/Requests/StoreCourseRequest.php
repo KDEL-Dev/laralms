@@ -11,7 +11,8 @@ class StoreCourseRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        //Changed this for testing purposes
+        return true;
     }
 
     /**
@@ -23,6 +24,8 @@ class StoreCourseRequest extends FormRequest
     {
         return [
             //
+            "name" => 'required|string',
+            "description" => 'required|string'
         ];
     }
 }
