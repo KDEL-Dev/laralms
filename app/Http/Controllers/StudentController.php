@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Student;
+use App\Models\Course;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 
@@ -25,7 +26,7 @@ class StudentController extends Controller
     public function create()
     {
         //
-        return view('students.create');
+        return view('students.create') ->with('courses', Course::all());
     }
 
     /**
@@ -33,8 +34,10 @@ class StudentController extends Controller
      */
     public function store(StoreStudentRequest $request)
     {
-        //
-        Student::create($request->validated());
+        //saving Student into a variable.
+        $student = Student::create($request->validated());
+        //This will attach courses to students.
+        $student -> courses() -> attach($request -> courses);
         return redirect() -> route('students.index');
     }
 
@@ -52,7 +55,8 @@ class StudentController extends Controller
     public function edit(Student $student)
     {
         //
-        return view('students.edit', compact('student'));
+        $courses = \App\Models\Course::all();
+        return view('students.edit', compact('student', 'courses'));
     }
 
     /**
@@ -61,8 +65,11 @@ class StudentController extends Controller
     public function update(UpdateStudentRequest $request, Student $student)
     {
         //
-        $student -> update($request -> validated());
-        return redirect()->view('students.index');
+        $student->update($request -> validated());
+
+        $student->courses()->sync($request->input('courses', []));
+
+        return redirect()->route('students.index');
     }
 
     /**
