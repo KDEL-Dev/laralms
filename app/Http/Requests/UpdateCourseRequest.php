@@ -11,7 +11,8 @@ class UpdateCourseRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        //for testsing you need to change this
+        return true;
     }
 
     /**

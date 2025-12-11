@@ -55,7 +55,8 @@ class StudentController extends Controller
     public function edit(Student $student)
     {
         //
-        return view('students.edit', compact('student'));
+        $courses = \App\Models\Course::all();
+        return view('students.edit', compact('student', 'courses'));
     }
 
     /**
@@ -64,8 +65,11 @@ class StudentController extends Controller
     public function update(UpdateStudentRequest $request, Student $student)
     {
         //
-        $student -> update($request -> validated());
-        return redirect()->view('students.index');
+        $student->update($request -> validated());
+
+        $student->courses()->sync($request->input('courses', []));
+
+        return redirect()->route('students.index');
     }
 
     /**

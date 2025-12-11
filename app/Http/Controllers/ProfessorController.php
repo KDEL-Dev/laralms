@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Professor;
+use App\Models\Course;
 use App\Http\Requests\StoreProfessorsRequest;
 use App\Http\Requests\UpdateProfessorsRequest;
 
@@ -25,7 +26,7 @@ class ProfessorController extends Controller
     public function create()
     {
         //
-        return view('professors.create');
+        return view('professors.create')->with('courses',Course::all());
 
     }
 
@@ -35,7 +36,7 @@ class ProfessorController extends Controller
     public function store(StoreProfessorsRequest $request)
     {
         //
-        Professor::create($request->validated());
+        $professor = Professor::create($request->validated());        
         return redirect() -> route('professors.index');
     }
 
@@ -53,6 +54,7 @@ class ProfessorController extends Controller
     public function edit(Professor $professor)
     {
         //
+        
         return view('professors.edit', compact('professor'));
 
     }
@@ -64,7 +66,16 @@ class ProfessorController extends Controller
     {
         //
         $professor -> update($request -> validated());
-        return redirect()->view('professors.index');
+
+
+        // foreach ($request->courses as $course_id) 
+        //     {
+        //         $course = Course::find($course_id);
+        //         $course->professor_id = $professor->id;
+        //         $course->save();
+        //     }
+
+        return redirect()->route('professors.index');
     }
 
     /**

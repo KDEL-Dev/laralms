@@ -26,9 +26,9 @@ class Course extends Model
 
     //removing this for now since we didnt create professors
 
-    // public function professors(): BelongsTo
+    // public function professor(): BelongsTo
     // {
-    //     return $this ->belongsTo(Professors::class);
+    //     return $this ->belongsTo(Professor::class);
     // }
 }
 
